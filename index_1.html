@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio of Nidhii M, final-year B.Tech student in Electronics and Telematics Engineering. Projects in AI, networking and IoT.">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Nidhii M</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Layout: airy single column. A drifting network graph sits behind an oversized serif name; below, label-left / content-right rows keep every section scannable for recruiters. */
+:root {
+  --bg: #F4F5F7;
+  --surface: #FFFFFF;
+  --fg: #0F1318;
+  --muted: #5A636C;
+  --rule: #D8DCE1;
+  --accent: #4A3AFF;
+  --accent-soft: #E7E5FF;
+  --on-accent: #FFFFFF;
+  --display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1215; --surface: #151A1F; --fg: #E9EDEF; --muted: #9AA5AB; --rule: #29323A;
+    --accent: #9AA8FF; --accent-soft: #222A5A; --on-accent: #0E1215; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1215; --surface: #151A1F; --fg: #E9EDEF; --muted: #9AA5AB; --rule: #29323A;
+  --accent: #9AA8FF; --accent-soft: #222A5A; --on-accent: #0E1215; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 17px; line-height: 1.65;
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.mono { font-family: var(--mono); font-size: 12.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+
+header.top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-block: 26px; }
+header.top nav { display: flex; gap: 26px; flex-wrap: wrap; }
+header.top a { text-decoration: none; }
+header.top a:hover { color: var(--accent); }
+
+.hero { position: relative; overflow: hidden; padding-block: clamp(56px, 10vw, 120px) clamp(56px, 9vw, 104px); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+.hero-in { position: relative; z-index: 1; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(4.4rem, 17vw, 12rem); line-height: .9; letter-spacing: -.03em; margin: 22px 0 0; }
+h1 em { color: var(--accent); }
+.lede { max-width: 33em; font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.55; margin: 36px 0 0; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 40px 0 0; padding: 0; list-style: none; }
+.btn { display: inline-block; font: 500 15px var(--body); padding: 12px 22px; border: 1px solid var(--fg); border-radius: 999px; text-decoration: none; color: var(--fg); background: transparent; cursor: pointer; }
+.btn:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 36px; margin: 48px 0 0; padding: 0; list-style: none; }
+.facts b { display: block; font-family: var(--display); font-weight: 400; font-size: 2.2rem; line-height: 1; color: var(--fg); letter-spacing: -.01em; text-transform: none; }
+
+section { padding-block: clamp(56px, 8vw, 104px); border-top: 1px solid var(--rule); }
+.row { display: grid; grid-template-columns: 200px 1fr; gap: 12px 40px; }
+.row > * { min-width: 0; }
+h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05; margin: 0 0 40px; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.15; margin: 0 0 6px; }
+p { margin: 0 0 16px; max-width: 40em; }
+.org { color: var(--muted); margin: 0 0 14px; }
+
+.langs { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 40px; padding: 0; list-style: none; }
+.lang { display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px 12px 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; font-weight: 500; }
+.lang svg { width: 30px; height: 30px; flex: none; }
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px 40px; }
+.skill-grid > * { min-width: 0; }
+.skill-grid .mono { display: block; margin-bottom: 8px; }
+.skill-grid p { margin: 0; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.tags li { font-family: var(--mono); font-size: 12px; padding: 4px 11px; border: 1px solid var(--rule); border-radius: 999px; color: var(--muted); }
+
+.feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: start; padding-bottom: 56px; margin-bottom: 56px; border-bottom: 1px solid var(--rule); }
+.feature h3 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.feature .tags li { background: var(--accent-soft); border-color: transparent; color: var(--fg); }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 14px; }
+.shot figcaption { margin-top: 12px; }
+
+.proj { display: grid; grid-template-columns: 1fr; gap: 6px; padding-block: 0 40px; }
+.proj:last-of-type { padding-bottom: 0; }
+.more { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--rule); color: var(--muted); }
+
+.bul { list-style: none; padding: 0; margin: 0; max-width: 42em; }
+.bul li { position: relative; padding-left: 22px; margin-bottom: 10px; }
+.bul li::before { content: ""; position: absolute; left: 0; top: .85em; width: 10px; height: 2px; background: var(--accent); }
+.item + .item { margin-top: 56px; }
+.big { font-family: var(--display); font-size: 1.15em; color: var(--accent); }
+
+.contact h2 { font-size: clamp(2.8rem, 8vw, 6rem); margin-bottom: 24px; }
+.mailline { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 28px 0 0; }
+.mailline span.addr { font-family: var(--mono); font-size: 15px; }
+.btn.small { padding: 7px 14px; font-size: 13px; }
+footer { padding-block: 32px 48px; border-top: 1px solid var(--rule); }
+
+@media (max-width: 760px) {
+  .row, .feature { grid-template-columns: 1fr; }
+  .row > .mono { margin-bottom: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in > * { animation: rise .8s ease both; }
+  .hero-in > *:nth-child(2) { animation-delay: .08s; }
+  .hero-in > *:nth-child(3) { animation-delay: .16s; }
+  .hero-in > *:nth-child(4) { animation-delay: .24s; }
+  .hero-in > *:nth-child(5) { animation-delay: .32s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="mono">Nidhii M</span>
+    <nav class="mono" aria-label="Sections">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <div class="hero-in">
+        <span class="mono">B.Tech &middot; Electronics &amp; Telematics &middot; GNITS, Hyderabad</span>
+        <h1>Nidhii <em>M</em></h1>
+        <p class="lede">I build AI and networking systems from end to end, from sensors and APIs to retrieval and machine learning models.</p>
+        <ul class="cta">
+          <li><a class="btn primary" href="https://linkedin.com/in/nidhii-m" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="btn" href="#contact">Email me</a></li>
+        </ul>
+        <ul class="facts mono">
+          <li><b>2027</b>Graduating</li>
+          <li><b>9.1 / 10</b>B.Tech CGPA</li>
+          <li><b>9.7 / 10</b>Minor in AI &amp; ML</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="skills">
+      <div class="row"><span class="mono">What I work with</span>
+        <div>
+          <h2>Skills</h2>
+          <ul class="langs" aria-label="Programming languages">
+            <li class="lang">
+              <svg viewBox="0 0 128 128" role="img" aria-label="Python"><path fill="#3776AB" d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z"/><path fill="#FFD43B" d="M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z"/></svg>
+              Python
+            </li>
+            <li class="lang">
+              <svg viewBox="0 0 32 32" role="img" aria-label="C++"><polygon points="16,2 28.5,9 28.5,23 16,30 3.5,23 3.5,9" fill="#00599C"/><text x="16" y="20.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11" fill="#FFFFFF">C++</text></svg>
+              C++
+            </li>
+            <li class="lang">
+              <svg viewBox="0 0 32 32" role="img" aria-label="C"><polygon points="16,2 28.5,9 28.5,23 16,30 3.5,23 3.5,9" fill="#5C6BC0"/><text x="16" y="21.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#FFFFFF">C</text></svg>
+              C
+            </li>
+            <li class="lang">
+              <svg viewBox="0 0 32 32" role="img" aria-label="SQL"><g fill="none" stroke="#E48E00" stroke-width="2" stroke-linecap="round"><ellipse cx="16" cy="8" rx="10" ry="4"/><path d="M6 8v16c0 2.2 4.5 4 10 4s10-1.8 10-4V8"/><path d="M6 16c0 2.2 4.5 4 10 4s10-1.8 10-4"/></g></svg>
+              SQL
+            </li>
+          </ul>
+          <div class="skill-grid">
+            <div><span class="mono">Core computer science</span><p>Data structures and algorithms, object-oriented programming, DBMS, operating systems, computer networks</p></div>
+            <div><span class="mono">Software development</span><p>FastAPI, REST APIs, React, Tkinter, Git and GitHub</p></div>
+            <div><span class="mono">AI and ML</span><p>Machine learning, LangChain, ChromaDB, retrieval-augmented generation (RAG)</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="row"><span class="mono">Things I've built</span>
+        <div>
+          <h2>Projects</h2>
+
+          <article class="feature">
+            <div>
+              <span class="mono">Featured</span>
+              <h3>AI-powered network troubleshooting chatbot</h3>
+              <p>An end-to-end retrieval-augmented generation (RAG) app that answers technical networking questions from Cisco documentation. Ask it about OSPF, VLANs, NAT or DHCP and it replies with step-by-step help.</p>
+              <p>I built the REST APIs that connect the frontend and backend, and wired in document processing, vector storage and semantic retrieval.</p>
+              <ul class="tags"><li>Python</li><li>FastAPI</li><li>LangChain</li><li>ChromaDB</li><li>React</li></ul>
+            </div>
+            <figure class="shot">
+              <img src="chatbot.png" width="856" height="679" alt="Screenshot of the Network Troubleshooting Assistant chat interface with suggested topics such as Explain OSPF and Configure VLAN 10, and an answer listing what the assistant can help with.">
+              <figcaption class="mono">The chat interface</figcaption>
+            </figure>
+          </article>
+
+          <article class="proj">
+            <span class="mono">Machine learning</span>
+            <h3>Credit card fraud detection engine</h3>
+            <p>A Python machine learning system that flags unusual credit card transactions, and shows which features pushed each prediction towards fraud.</p>
+            <ul class="tags"><li>Python</li><li>Machine learning</li><li>SHAP</li></ul>
+          </article>
+
+          <article class="proj">
+            <span class="mono">Embedded and IoT</span>
+            <h3>Posture monitoring system</h3>
+            <p>A real-time posture detector on an ESP32 with MPU6050 motion sensors. It warns you of bad posture with visual, audible and mobile alerts.</p>
+            <ul class="tags"><li>ESP32</li><li>MPU6050</li></ul>
+          </article>
+
+          <p class="more">Also built: an OSPF and distance vector routing simulator, a Huffman compression engine, and a smart energy management system.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="row"><span class="mono">Where I've worked</span>
+        <div>
+          <h2>Experience</h2>
+          <div class="item">
+            <span class="mono">May 2026 &ndash; Present</span>
+            <h3>Research Intern</h3>
+            <p class="org">IIT Hyderabad</p>
+            <ul class="bul">
+              <li>Worked with ChampSim, a computer architecture simulator, to evaluate Last Level Cache performance across different cache sizes, associativities and replacement policies.</li>
+              <li>Compared LRU, MRU and Random replacement policies to understand how each affects memory-system performance.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <span class="mono">Jun 2026 &ndash; Jul 2026</span>
+            <h3>Python GUI Development Intern</h3>
+            <p class="org">Electronics Corporation of India Limited (ECIL)</p>
+            <ul class="bul">
+              <li>Built an object-oriented Python app with Tkinter that simulates NUCON PLC I/O rack configurations across digital and analog input and output modules.</li>
+              <li>Worked with engineers to test the app, debug issues and improve the configuration workflow.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadership">
+      <div class="row"><span class="mono">Beyond the code</span>
+        <div>
+          <h2>Leadership</h2>
+          <div class="item">
+            <h3>Vice President, Student Council</h3>
+            <p class="org">Now on the Advisory Board</p>
+            <ul class="bul">
+              <li>Represented <span class="big">3,000+</span> students and coordinated institute-wide initiatives.</li>
+              <li>Ran a Women's Leadership Conclave with <span class="big">1,000+</span> delegates and <span class="big">250+</span> volunteers.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <h3>Executive Coordinator, IETE Student Forum</h3>
+            <p class="org">&nbsp;</p>
+            <ul class="bul"><li>Organized technical workshops, hackathons and student engagement initiatives.</li></ul>
+          </div>
+          <p class="more">Also: Student Chair for Social Media at WLC'26, helped set up the college's Lost and Found system, part of the WE-Hub Entrepreneurship Program, and author of "The Art of Failure" on Amazon Kindle.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="row"><span class="mono">Learning</span>
+        <div>
+          <h2>Education and certifications</h2>
+          <div class="item">
+            <span class="mono">2023 &ndash; 2027</span>
+            <h3>G. Narayanamma Institute of Technology and Science</h3>
+            <p class="org">Hyderabad</p>
+            <ul class="bul">
+              <li>B.Tech in Electronics and Telematics Engineering, CGPA 9.1/10</li>
+              <li>Minor in Artificial Intelligence and Machine Learning, CGPA 9.7/10</li>
+              <li>Online BS in Data Science, IIT Madras</li>
+            </ul>
+          </div>
+          <div class="item">
+            <span class="mono">Certifications</span>
+            <ul class="bul" style="margin-top:12px">
+              <li><b>Cisco Networking Academy:</b> Python Essentials 1 and 2, Basics of Networking</li>
+              <li><b>Anthropic:</b> AI Fluency, Claude Code 101</li>
+              <li><b>MathWorks:</b> Exploring Data Using MATLAB Plots</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <span class="mono">Get in touch</span>
+      <h2>Let's talk.</h2>
+      <p>I'm graduating in 2027 and I'd love to hear about roles in software, AI or networking.</p>
+      <ul class="cta">
+        <li><a class="btn primary" href="https://linkedin.com/in/nidhii-m" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+      <div class="mailline">
+        <span class="addr" id="email">nidhii.mnc@gmail.com</span>
+        <button class="btn small" id="copy" type="button">Copy email</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mono">&copy; 2026 Nidhii M</footer>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  btn.addEventListener('click', function () {
+    var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy email'; }, 1800); };
+    var select = function () {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected');
+    };
+    try {
+      navigator.clipboard.writeText('nidhii.mnc@gmail.com').then(function () { done('Copied'); }, select);
+    } catch (e) { select(); }
+  });
+
+  var cv = document.getElementById('net');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, dpr = 1, nodes = [];
+  function color() { return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#4A3AFF'; }
+  function size() {
+    var r = cv.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.max(18, Math.min(46, Math.round(W * H / 14000)));
+    nodes = [];
+    for (var i = 0; i < n; i++) {
+      nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22, r: 1.6 + Math.random() * 1.8 });
+    }
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    var c = color(), max = Math.min(170, W * .28);
+    for (var i = 0; i < nodes.length; i++) {
+      var a = nodes[i];
+      for (var j = i + 1; j < nodes.length; j++) {
+        var b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < max) {
+          ctx.globalAlpha = (1 - d / max) * .35;
+          ctx.strokeStyle = c; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha = .75; ctx.fillStyle = c;
+    for (var k = 0; k < nodes.length; k++) {
+      var n = nodes[k];
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function step() {
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > W) n.vx *= -1;
+      if (n.y < 0 || n.y > H) n.vy *= -1;
+    }
+    draw();
+    if (!reduce) requestAnimationFrame(step);
+  }
+  size();
+  if (reduce) draw(); else requestAnimationFrame(step);
+  var t;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { size(); if (reduce) draw(); }, 150); });
+})();
+</script>
+</body>
+</html>
